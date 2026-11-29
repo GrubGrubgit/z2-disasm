@@ -1,8 +1,8 @@
 import os
 import sys
-sys.path.insert(0, '/data/data/com.termux/files/home/storage/AiAgent/def7cmrvqe/zelda2-disasm/tools')
+sys.path.insert(0, '/data/data/com.termux/files/home/storage/AiAgent/def7cmrvqe/z2-disasm/tools')
 import analyze as A
-W = '/data/data/com.termux/files/home/storage/AiAgent/def7cmrvqe/work/banks-zelda2/'
+W = '/data/data/com.termux/files/home/storage/AiAgent/def7cmrvqe/work/banks-z2/'
 banks = []
 for i in range(8):
     banks.append(open(W + 'prg%d.bin' % i, 'rb').read())

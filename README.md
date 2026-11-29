@@ -17,5 +17,5 @@ mechanism as jts-disasm -- split_rom.py -> harvest.py -> analyze.py ->
 da65 -> ca65 -> ld65 -> per-bank cmp -> full ROM cmp. No game-specific
 entry seeds yet; bank 7 starts from harvest entries + fixed-bank refs +
 iNES vectors. Variant support: SUFFIX/ROM env select the work dir +
-source ROM (default SUFFIX=zelda2 base; SUFFIX=zelda2-redux ROM=...
-runs Redux into banks-zelda2-redux + info-zelda2-redux).
+source ROM (default SUFFIX=z2 base; SUFFIX=z2-redux ROM=...
+runs Redux into banks-z2-redux + info-z2-redux).

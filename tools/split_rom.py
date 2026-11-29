@@ -1,7 +1,7 @@
 """Split Zelda II - The Adventure of Link (USA) iNES/NES2.0 image into PRG banks + CHR blob."""
 import os, sys
 ROM = os.path.join(os.path.dirname(__file__), "..", "..", "work", "roms-new", "zelda-ii-usa.nes")
-OUTDIR = os.path.join(os.path.dirname(__file__), "..", "..", "work", "banks-zelda2")
+OUTDIR = os.path.join(os.path.dirname(__file__), "..", "..", "work", "banks-z2")
 ROM = os.path.normpath(ROM); OUTDIR = os.path.normpath(OUTDIR)
 if len(sys.argv) > 1:
     ROM = sys.argv[1]

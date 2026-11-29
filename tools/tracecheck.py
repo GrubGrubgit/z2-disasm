@@ -1,6 +1,6 @@
 import sys
 def load_bank(i):
-    return open('/data/data/com.termux/files/home/storage/AiAgent/def7cmrvqe/work/banks-zelda2/prg%d.bin' % i, 'rb').read()
+    return open('/data/data/com.termux/files/home/storage/AiAgent/def7cmrvqe/work/banks-z2/prg%d.bin' % i, 'rb').read()
 banks = [load_bank(i) for i in range(8)]
 def byte_at(pc, bank):
     if pc < 0x8000:

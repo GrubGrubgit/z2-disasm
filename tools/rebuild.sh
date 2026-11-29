@@ -3,18 +3,18 @@
 # Exits nonzero on any parity failure. Usage: rebuild.sh (run from repo root)
 set -e
 D="$(cd "$(dirname "$0")/.." && pwd)"
-SUF="zelda2"
+SUF="z2"
 if [ -n "$SUFFIX" ]; then SUF="$SUFFIX"; fi
 R="$D/../work/roms-new/zelda-ii-usa.nes"
 if [ -n "$ROM" ]; then R="$ROM"; fi
 W="$D/../work/banks-$SUF"
 INFODIR="$D/info"
-if [ "$SUF" != "zelda2" ]; then INFODIR="$D/info-$SUF"; fi
+if [ "$SUF" != "z2" ]; then INFODIR="$D/info-$SUF"; fi
 mkdir -p "$INFODIR"
 echo "== split =="
 python3 "$D/tools/split_rom.py" "$R" "$W"
 TDIR="$D/tentries"
-if [ "$SUF" != "zelda2" ]; then TDIR="$D/tentries-$SUF"; fi
+if [ "$SUF" != "z2" ]; then TDIR="$D/tentries-$SUF"; fi
 for i in 0 1 2 3 4 5 6 7; do
   if [ -f "$TDIR/prg${i}.tentries" ]; then
     cp "$TDIR/prg${i}.tentries" "$W/prg${i}.bin.tentries"
