@@ -71,6 +71,9 @@ def descend(code, base, entries):
                 continue
             if op == 0x20:
                 t = code[off+1] | (code[off+2] << 8)
+                if t in (0xD385, 0xD382):
+                    ext.add(t)
+                    break
                 if base <= t < base + n:
                     stack.append(t)
                 else:

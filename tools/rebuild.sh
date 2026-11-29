@@ -13,9 +13,11 @@ if [ "$SUF" != "zelda2" ]; then INFODIR="$D/info-$SUF"; fi
 mkdir -p "$INFODIR"
 echo "== split =="
 python3 "$D/tools/split_rom.py" "$R" "$W"
-for i in 1 2 4 5 6 7; do
-  if [ ! -f "$W/prg${i}.bin.tentries" ] && [ -f "$D/tentries/prg${i}.tentries" ]; then
-    cp "$D/tentries/prg${i}.tentries" "$W/prg${i}.bin.tentries"
+TDIR="$D/tentries"
+if [ "$SUF" != "zelda2" ]; then TDIR="$D/tentries-$SUF"; fi
+for i in 0 1 2 3 4 5 6 7; do
+  if [ -f "$TDIR/prg${i}.tentries" ]; then
+    cp "$TDIR/prg${i}.tentries" "$W/prg${i}.bin.tentries"
   fi
 done
 echo "== banks 0-6 =="
