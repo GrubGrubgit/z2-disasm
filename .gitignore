@@ -8,3 +8,4 @@
 build/
 roms/
 __pycache__/
+work-traces/
