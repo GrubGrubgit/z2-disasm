@@ -1,11 +1,11 @@
 #!/bin/sh
-# Full disassembly + reassembly pipeline for Zelda II - The Adventure of Link (USA) (Zelda II - The Adventure of Link (USA).nes).
+# Full disassembly + reassembly pipeline for Z2 (USA) (Z2 (USA).nes).
 # Exits nonzero on any parity failure. Usage: rebuild.sh (run from repo root)
 set -e
 D="$(cd "$(dirname "$0")/.." && pwd)"
 SUF="z2"
 if [ -n "$SUFFIX" ]; then SUF="$SUFFIX"; fi
-R="$D/../work/roms-new/zelda-ii-usa.nes"
+R="$D/../work/roms-new/z2-usa.nes"
 if [ -n "$ROM" ]; then R="$ROM"; fi
 W="$D/../work/banks-$SUF"
 INFODIR="$D/info"

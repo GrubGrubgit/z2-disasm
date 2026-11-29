@@ -1,12 +1,12 @@
-# Zelda II - The Adventure of Link (USA) -- disassembly repo
+# Z2 (USA) -- disassembly repo
 
-Device-local 6502 disassembly of Zelda II: The Adventure of Link (USA)
+Device-local 6502 disassembly of Z2 (USA)
 (NES, mapper 1/MMC1 with battery SRAM). Target: a ca65/ld65-reassemblable
 disassembly that rebuilds byte-identical ROM.
 
 ROMs (never committed; live at ../work/roms-new/):
-- zelda-ii-usa.nes: size 262160B, crc32 e3c788b0 (base game)
-- zelda-2-redux-v3.nes: size 262160B, crc32 c9dbe1e2 (Redux v3.0 Antilag
+- z2-usa.nes: size 262160B, crc32 e3c788b0 (base game)
+- z2-redux-v3.nes: size 262160B, crc32 c9dbe1e2 (Redux v3.0 Antilag
   main file; optional/ IPS variants NOT supported -- user combos)
 Both: PRG 8x16KB = 131072B, CHR 16x8KB = 131072B, mapper 1 (MMC1),
 battery SRAM, horizontal mirror. Vectors (both): NMI $C07B,
