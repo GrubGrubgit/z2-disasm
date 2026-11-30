@@ -74,6 +74,8 @@ static int tape_n;
 static FILE *edge_out;
 static int edge_mode;
 static FILE *ram_out;
+static FILE *sram_out;
+static int sram_f0, sram_f1, last_sram;
 static int ram_every;
 static uint16_t eshadow[8192];
 static uint8_t eshadow_plus[8192];
@@ -505,6 +507,7 @@ int main(int argc, char **argv) {
     }
     if (ai < argc && strcmp(argv[ai], "-e") == 0) { edge_mode = 1; ai++; }
     if (ai < argc && strcmp(argv[ai], "-r") == 0 && ai + 2 < argc) { ram_out = fopen(argv[ai+1], "wb"); ram_every = atoi(argv[ai+2]); ai += 3; }
+    if (ai < argc && strcmp(argv[ai], "-s") == 0 && ai + 3 < argc) { sram_out = fopen(argv[ai+1], "wb"); sram_f0 = atoi(argv[ai+2]); sram_f1 = atoi(argv[ai+3]); ai += 4; }
     if (ai < argc) {
       FILE *tf = fopen(argv[ai], "r");
       if (tf) {
@@ -525,6 +528,7 @@ int main(int argc, char **argv) {
   uint64_t end = (uint64_t)frames * CYCLES_PER_FRAME;
   int last_vb = 0;
   int last_snap = -1;
+  last_sram = -1;
   uint16_t last_pc = 0;
   long same_pc = 0;
   int tape_idx = 0;
@@ -569,11 +573,12 @@ int main(int argc, char **argv) {
       { uint8_t ftr[64]; int fi; for (fi = 0; fi < 32; fi++) ftr[fi] = pal[fi];
         ftr[32] = scx; ftr[33] = scy; ftr[34] = reg2000;
         ftr[35] = chr0; ftr[36] = chr1; ftr[37] = mmc_ctrl; for (fi = 38; fi < 64; fi++) ftr[fi] = 0;
-        ftr[38] = (uint8_t)(PC & 0xFF); ftr[39] = (uint8_t)(PC >> 8); ftr[40] = A; ftr[41] = X; ftr[42] = Y; ftr[43] = S; ftr[44] = P; ftr[45] = (uint8_t)prg_bank; ftr[46] = (uint8_t)(frnow2 & 0xFF); ftr[47] = (uint8_t)((frnow2 >> 8) & 0xFF); fwrite(ftr, 1, 64, ram_out); } } } }
+        ftr[38] = (uint8_t)(PC & 0xFF); ftr[39] = (uint8_t)(PC >> 8); ftr[40] = A; ftr[41] = X; ftr[42] = Y; ftr[43] = S; ftr[44] = P; ftr[45] = (uint8_t)prg_bank; ftr[46] = (uint8_t)(frnow2 & 0xFF); ftr[47] = (uint8_t)((frnow2 >> 8) & 0xFF); fwrite(ftr, 1, 64, ram_out); } } } } if (sram_out) { int frs = (int)(cycles / CYCLES_PER_FRAME); if (frs >= sram_f0 && frs <= sram_f1 && frs != last_sram) { last_sram = frs; fwrite(sram, 1, 0x2000, sram_out); } }
     }
   }
   fclose(out);
   if (ram_out) fclose(ram_out);
+  if (sram_out) fclose(sram_out);
   printf("insns=%ld cycles=%llu nmis=%d mmc_writes=%d\n", insns, (unsigned long long)cycles, nmi_count, mmc_writes);
   printf("final PC=$%04X bank=%d A=$%02X X=$%02X Y=$%02X P=$%02X S=$%02X\n", PC, (PC >= 0xC000) ? 7 : prg_bank, A, X, Y, P, S);
   return 0;
